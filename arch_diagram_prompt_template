@@ -1,0 +1,32 @@
+Draw me an architecture diagram. 
+
+Creation rules: 
+- make the data flows clear and distinguish by process by using different colors for the arrows in between. 
+- arrows are drawn from a source node to a target node. Arrows do not cross other nodes, they always Bypass them.
+- Arrows can be at the head of a line, at the tail facing backwards or into both directions
+- Arrow line Crossing other lines are designed like a flyover, no crossings
+- If source node and target node are identical then only the process step is described next to the component, not arrow with self-reference is needed
+- number the process steps to make the sequence clear
+- the identifiers in square brackets used below are only for you to understand, do not show them in the diagram.
+
+Visual style reference: use fancy science fiction style but do not add too many details
+
+# Areas of the diagram (ID, name, position in the diagram):
+[LAN], "Local Area Network", left side
+[Cloud], "Cloud", right side
+
+# components of the diagram (Area, ID, Name, description, constraints):
+[LAN], [Tool_ID1], "Tool 1 name", "Your description goes here" 
+[Cloud], [Tool_ID2], "Tool 2 name", "Your description goes here"
+
+[LAN], [HumanA], "Human A", human A is represented by a man
+
+# Data and Information flows per process (source node, target node, arrow at head/tail/both/none, caption):
+
+## Process "Your process 1":
+1. [HumanA], [Tool_ID1], head, "Enter data"
+2. [Tool_ID1], [Tool_ID2], both, "Synch"
+
+## Process "Your process 2":
+1. [HumanA], [Tool_ID1], head, "Enter more data"
+2. [Tool_ID1], [Tool_ID2], both, "Synch more data"
