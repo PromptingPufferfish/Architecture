@@ -1,0 +1,50 @@
+Draw me an architecture diagram. 
+
+Creation rules: 
+- make the data flows clear and distinguish by process by using different colors for the arrows in between. 
+- arrows are drawn from a source node to a target node. Arrows do not cross other nodes, they always Bypass them.
+- Arrows can be at the head of a line, at the tail facing backwards or into both directions
+- Arrow line Crossing other lines are designed like a flyover, no crossings
+- If source node and target node are identical then only the process step is described next to the component, not arrow with self-reference is needed
+- number the process steps to make the sequence clear
+- the identifiers in square brackets used below are only for you to understand, do not show them in the diagram.
+
+Visual style reference: use fancy science fiction style but do not add too many details
+
+# Areas of the diagram (ID, name, position in the diagram):
+[LAN], "Local Area Network", left side
+[Cloud], "Cloud", right side
+
+# components of the diagram (Area, ID, Name, description, constraints):
+[LAN], [OpenClaw], "OpenClaw", "hosted on a Windows notebook. OpenClaw is hosted via Windows Subsystem for Linux (Ubuntu)", openclaw and the notebook should be in the center of the picture 
+[Cloud], [OpenRouter]: "OpenRouter (LLM)", LLM in the Cloud
+[Cloud], [PaprikaApp_backend]: "Paprika App backend", recipe storage in the Cloud 
+[Cloud], [GoogleKeep]: "Google Keep (Shopping list)", grocery list in the Cloud
+[Cloud], [WhatsApp_backend]: "WhatsApp backend", message server in the Cloud
+[Cloud], [LAN], [GoogleNESTspeaker]: "Google Nest Speaker", Google Assistant Speaker
+[Cloud], [GoogleAssistant]: "Google Assistant", Google Assistant backend running in the Cloud
+[Cloud], [PaprikaApp], "Paprika App", app runs on Smartphone
+[Cloud], [WhatsApp], "WhatsApp", app runs on Smartphone
+
+[LAN], [HumanA], "Human A", human A is represented by a man
+[Cloud], [HumanB], "Human B", human A is represented by a woman
+
+# Data and Information flows per process (source node, target node, arrow at head/tail/both/none, caption):
+
+## Process "Add items manually to grocery list":
+1. [HumanA], [GoogleNESTspeaker], head, "Hey Google, add beer and toilet paper to my shopping list"
+2. [GoogleNESTspeaker], [GoogleAssistant], head, ""
+3. [GoogleAssistant], [GoogleKeep], head, "Add beer and toilet paper to Shopping List" 
+
+## Process "Manage recipes in Paprika App manually":
+1. [HumanB], [PaprikaApp], both, "Browse and add recipes"
+2. [PaprikaApp], [PaprikaApp_backend], both, "Sync recipes"
+
+## Process "Generate mealplan with OpenClaw":
+1. [HumanB], [WhatsApp], head, "Create a mealplan for next week, 40 % vegetarian"
+2. [WhatsApp], [WhatsApp_backend], head
+3. [WhatsApp_backend], [OpenClaw], head 
+4. [OpenClaw], [PaprikaApp_backend], both, "Request stored Recipes"
+5. [OpenClaw], [OpenRouter], both, "LLM requests to generate a mealplan matching the user-defined criteria"
+6. [OpenClaw], [OpenClaw], none, "Extract ingredients from the respective meals on the mealplan" 
+7. [OpenClaw], [GoogleKeep], head, "Add ingredients as grocery items to the Shopping list"
